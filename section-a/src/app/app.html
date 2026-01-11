@@ -1,0 +1,81 @@
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <h1>Transaction Tracker</h1>
+  </header>
+
+  <!-- Balance Card -->
+  <section class="balance-card">
+    <span class="label">NET BALANCE</span>
+    <h2>${{ netBalance | number:'1.2-2' }}</h2>
+    <!-- <span class="trend">↗ +12.5% this month</span> -->
+  </section>
+
+  <!-- Add Transaction -->
+  <section class="card">
+    <h3>Add Transaction</h3>
+
+    <label>Amount</label>
+    <input type="number" placeholder="$0.00" [(ngModel)]="amount" />
+
+    <label>Transaction Type</label>
+    <div class="segment">
+      <button [class.active]="type === 'Credit'" (click)="type = 'Credit'">
+        Credit
+      </button>
+      <button [class.active]="type === 'Debit'" (click)="type = 'Debit'">
+        Debit
+      </button>
+    </div>
+
+    <button class="primary" (click)="addTransaction()">
+      ＋ Save Transaction
+    </button>
+  </section>
+
+  <!-- Transactions -->
+  <section class="transactions">
+    <div class="transactions-header">
+      <h3>Recent Transactions</h3>
+      <span class="link">View All</span>
+    </div>
+
+    <div class="filters">
+      <button [class.active]="filter === 'All'" (click)="setFilter('All')">
+        All
+      </button>
+      <button
+        [class.active]="filter === 'Credit'"
+        (click)="setFilter('Credit')"
+      >
+        Credits
+      </button>
+      <button [class.active]="filter === 'Debit'" (click)="setFilter('Debit')">
+        Debits
+      </button>
+    </div>
+
+    <div
+      class="transaction"
+      *ngFor="let t of filteredTransactions"
+      [class.credit]="t.type === 'Credit'"
+      [class.debit]="t.type === 'Debit'"
+    >
+      <div class="icon">{{ t.type === 'Credit' ? '💰' : '🛒' }}</div>
+
+      <div class="info">
+        <strong>{{ t.type }}</strong>
+        <small>#{{ t.id }}</small>
+      </div>
+
+      <div class="amount">
+        {{ t.type === 'Credit' ? '+' : '-' }}${{ t.amount }}
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <nav class="bottom-nav">
+    <footer class="footer">© 2026 BlockheaderWeb3</footer>
+  </nav>
+</div>
